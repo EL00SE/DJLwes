@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { refreshPublicContent } from "@/lib/public-content";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { shekelsToCents, ticketTypeFormSchema } from "@/lib/ticket-types";
 
@@ -52,6 +53,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       quantityRemaining: quantityTotal - sold,
     },
   });
+  refreshPublicContent();
 
   return NextResponse.json({ id });
 }
@@ -83,6 +85,7 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
     const alreadyGone = err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025";
     if (!alreadyGone) throw err;
   }
+  refreshPublicContent();
 
   return NextResponse.json({ ok: true });
 }

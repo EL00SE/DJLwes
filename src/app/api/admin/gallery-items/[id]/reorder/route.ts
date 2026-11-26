@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { refreshPublicContent } from "@/lib/public-content";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { reorderSchema } from "@/lib/gallery-items";
 
@@ -46,6 +47,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     prisma.galleryItem.update({ where: { id: item.id }, data: { sortOrder: sibling.sortOrder } }),
     prisma.galleryItem.update({ where: { id: sibling.id }, data: { sortOrder: item.sortOrder } }),
   ]);
+  refreshPublicContent();
 
   return NextResponse.json({ ok: true });
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getActiveEvent, getMostRecentPastEventWithGallery } from "@/lib/data";
-import { getAboutContent } from "@/lib/about-content";
+import { getPublicContent } from "@/lib/public-content";
 import { getInstagramFeed } from "@/lib/instagram-feed";
 import { EventHero } from "@/components/event-hero";
 // Both the instant-PayPal-purchase flow (EventExperience) and the
@@ -22,7 +21,9 @@ import { NotifySignupForm } from "@/components/notify-signup-form";
 import { siteConfig } from "@/lib/site-config";
 import { buildSocialMetadata } from "@/lib/metadata";
 
-// Ticket availability must always be fresh — never statically cached.
+// Rendered per request; the content itself comes from the saved copy in
+// public-content.ts, which admin saves (e.g. marking an event sold out)
+// refresh immediately.
 export const dynamic = "force-dynamic";
 
 // The homepage's Instagram section is hidden for now (the video posts need
@@ -33,11 +34,11 @@ const SHOW_INSTAGRAM_SECTION = false;
 
 // Dynamic per the active event, so sharing the homepage link on
 // WhatsApp/Instagram/Twitter shows that event's own photo/title/description
-// as a rich preview instead of a generic blank card. Calls getActiveEvent()
-// independently of the page component below — safe (not a duplicate query)
-// because that function is wrapped in React's cache().
+// as a rich preview instead of a generic blank card. Calls
+// getPublicContent() independently of the page component below — safe (not
+// loaded twice) because that function is wrapped in React's cache().
 export async function generateMetadata(): Promise<Metadata> {
-  const event = await getActiveEvent();
+  const { activeEvent: event } = await getPublicContent();
 
   return buildSocialMetadata({
     title: event ? `${event.title} — ${siteConfig.eventSeriesName}` : siteConfig.eventSeriesName,
@@ -47,10 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  // Independent queries — both always needed regardless of which branch
-  // below ends up rendering, so there's no reason to wait on one before
-  // starting the other.
-  const [event, aboutContent] = await Promise.all([getActiveEvent(), getAboutContent()]);
+  const { activeEvent: event, pastEvents, about: aboutContent } = await getPublicContent();
 
   if (!event) {
     return (
@@ -84,14 +82,11 @@ export default async function HomePage() {
     );
   }
 
-  // Only fetched once there's actually an active event to render this
-  // alongside — the no-event branch above returns before ever needing
-  // either. Independent of each other, so run together. The Instagram
-  // feed is skipped entirely while the section is hidden.
-  const [pastEventWithGallery, instagramFeed] = await Promise.all([
-    getMostRecentPastEventWithGallery(),
-    SHOW_INSTAGRAM_SECTION ? getInstagramFeed() : null,
-  ]);
+  // The "last time" teaser: the most recent past event that actually has
+  // photos or video (pastEvents is already newest first).
+  const pastEventWithGallery = pastEvents.find((past) => past.galleryItems.length > 0);
+  // Skipped entirely while the section is hidden.
+  const instagramFeed = SHOW_INSTAGRAM_SECTION ? await getInstagramFeed() : null;
 
   return (
     // `relative` + the empty host below: StickyBuyButton portals its
@@ -107,7 +102,9 @@ export default async function HomePage() {
         location={event.location}
         coverImage={event.coverImage}
         coverImageFocalPoint={event.coverImageFocalPoint}
-        buyLink={event.buyLink}
+        // Not even sent to the browser once sold out, so the checkout
+        // address can't be dug out of the page's data.
+        buyLink={event.soldOut ? null : event.buyLink}
         soldOut={event.soldOut}
         disclaimer={event.buyDisclaimer}
         entryRequirements={event.entryRequirements}
@@ -120,7 +117,7 @@ export default async function HomePage() {
       {pastEventWithGallery && (
         <HomepageGalleryTeaser
           eventTitle={pastEventWithGallery.title}
-          items={pastEventWithGallery.galleryItems}
+          items={pastEventWithGallery.galleryItems.slice(0, 6)}
         />
       )}
       <AboutSection bio={aboutContent.bio} photos={aboutContent.photos} />

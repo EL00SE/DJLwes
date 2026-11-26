@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { refreshPublicContent } from "@/lib/public-content";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { parseEventLocalDateTime } from "@/lib/format";
 import { eventFormSchema, setActiveEvent, uniqueEventSlug } from "@/lib/events";
@@ -82,6 +83,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   if (isActive) {
     await setActiveEvent(id);
   }
+  refreshPublicContent();
 
   return NextResponse.json({ id });
 }

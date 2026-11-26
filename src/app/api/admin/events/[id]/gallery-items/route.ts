@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { refreshPublicContent } from "@/lib/public-content";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { galleryItemFormSchema } from "@/lib/gallery-items";
 
@@ -45,5 +46,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     },
   });
 
+  refreshPublicContent();
   return NextResponse.json({ id: item.id });
 }

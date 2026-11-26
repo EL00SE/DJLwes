@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getPastEvents } from "@/lib/data";
+import { getPublicContent } from "@/lib/public-content";
 import { PastEventSection } from "@/components/past-event-section";
 import { siteConfig } from "@/lib/site-config";
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function PastEventsPage() {
-  const events = await getPastEvents();
+  const { pastEvents: events, isStandIn } = await getPublicContent();
 
   return (
     <div>
@@ -24,7 +24,11 @@ export default async function PastEventsPage() {
         </p>
       </div>
 
-      {events.length === 0 ? (
+      {isStandIn ? (
+        <p className="mx-auto max-w-6xl px-5 pb-24 text-ink-muted sm:px-8">
+          The archive is briefly unavailable — check back soon.
+        </p>
+      ) : events.length === 0 ? (
         <p className="mx-auto max-w-6xl px-5 pb-24 text-ink-muted sm:px-8">
           Nothing in the archive yet — the first {siteConfig.eventSeriesName} is still to come.
         </p>

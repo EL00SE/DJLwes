@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { refreshPublicContent } from "@/lib/public-content";
 import { refundPayPalCapture } from "@/lib/paypal";
 import { sendTicketConfirmation } from "@/lib/notify";
 import { claimOrderStatus, orderWithDetailsInclude } from "@/lib/orders";
@@ -156,6 +157,7 @@ export async function declineOrderAction(orderId: string) {
         });
       }
     });
+    refreshPublicContent();
   } catch (err) {
     console.error(`Failed to decline/refund order ${orderId}:`, err);
     await prisma.order.update({ where: { id: orderId }, data: { status: "FAILED" } });

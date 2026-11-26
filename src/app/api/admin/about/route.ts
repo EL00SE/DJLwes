@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { aboutContentFormSchema, updateAboutContent } from "@/lib/about-content";
+import { refreshPublicContent } from "@/lib/public-content";
 
 /** Updates the homepage's About section (bio + photos) — see
  * src/lib/about-content.ts for why this is a singleton PATCH rather than
@@ -26,5 +27,6 @@ export async function PATCH(request: Request) {
   }
 
   await updateAboutContent(parsed.data);
+  refreshPublicContent();
   return NextResponse.json({ ok: true });
 }

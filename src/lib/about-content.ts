@@ -5,7 +5,7 @@ import { normalizeInstagramPostUrl } from "@/lib/instagram";
 
 /** Fixed id for the one-and-only row — see the AboutContent doc comment
  * in schema.prisma for why this is a singleton rather than a real table. */
-const ABOUT_CONTENT_ID = "about";
+export const ABOUT_CONTENT_ID = "about";
 
 export const aboutContentFormSchema = z.object({
   bio: z.string().trim().min(1, "Bio is required").max(4000),

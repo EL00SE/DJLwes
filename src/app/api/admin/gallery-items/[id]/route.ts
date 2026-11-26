@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { refreshPublicContent } from "@/lib/public-content";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { galleryItemFormSchema } from "@/lib/gallery-items";
 
@@ -36,6 +37,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     where: { id },
     data: { type, url, caption: caption || null, focalPoint },
   });
+  refreshPublicContent();
 
   return NextResponse.json({ id });
 }
@@ -56,6 +58,7 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
     const alreadyGone = err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025";
     if (!alreadyGone) throw err;
   }
+  refreshPublicContent();
 
   return NextResponse.json({ ok: true });
 }

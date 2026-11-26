@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { refreshPublicContent } from "@/lib/public-content";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { shekelsToCents, ticketTypeFormSchema } from "@/lib/ticket-types";
 
@@ -43,5 +44,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     },
   });
 
+  refreshPublicContent();
   return NextResponse.json({ id: ticketType.id });
 }
