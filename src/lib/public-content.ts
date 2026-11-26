@@ -1,9 +1,8 @@
 import { cache } from "react";
 import { revalidateTag, unstable_cache } from "next/cache";
-import { PrismaClient } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { ABOUT_CONTENT_ID } from "@/lib/about-content";
-import { isDatabaseQuotaError } from "@/lib/database-quota";
+import { isDatabaseUnavailableError } from "@/lib/database-unavailable";
 import { STAND_IN_CONTENT } from "@/lib/stand-in-content";
 
 // Everything the public pages show, served from a saved copy so that
@@ -100,37 +99,24 @@ function withDates(content: StoredContent) {
   };
 }
 
-/** Whether a failed load is down to the plan limit. The loader runs its
- * queries together, and when the connection itself is refused the error
- * that surfaces first isn't necessarily the refusal — so if it isn't, ask
- * once, plainly, on a fresh connection. Both errors are logged. */
-async function isLimitReached(error: unknown): Promise<boolean> {
-  if (isDatabaseQuotaError(error)) return true;
-  console.error("Public content failed to load:", error);
-  const probe = new PrismaClient();
-  try {
-    await probe.$queryRaw`SELECT 1`;
-    return false;
-  } catch (probeError) {
-    console.error("Database check also failed:", probeError);
-    return isDatabaseQuotaError(probeError);
-  } finally {
-    await probe.$disconnect().catch(() => {});
-  }
-}
-
-/** The public site's content. If the database refuses because the plan's
- * limit is reached, an existing saved copy keeps being served (Next does
- * that by itself when a refresh fails); only when there's no saved copy to
- * serve does this fall back to the built-in stand-in, flagged by
+/** The public site's content. When the database is unavailable (plan limit
+ * reached, or unreachable) an existing saved copy keeps being served — Next
+ * does that by itself when a refresh fails. Only when there's no saved copy
+ * to serve does this fall back to the built-in stand-in, flagged by
  * `isStandIn`. Any other database error is thrown as usual. The stand-in is
  * never saved, so real content returns as soon as the database does. */
 export const getPublicContent = cache(async function getPublicContent() {
   try {
-    return { ...withDates(await readSavedCopy()), isStandIn: false };
+    // One retry, so a single dropped connection (a database still waking
+    // up) doesn't put the stand-in in front of someone.
+    const content = await readSavedCopy().catch((error) => {
+      if (!isDatabaseUnavailableError(error)) throw error;
+      return readSavedCopy();
+    });
+    return { ...withDates(content), isStandIn: false };
   } catch (error) {
-    if (!(await isLimitReached(error))) throw error;
-    console.error("Database limit reached and no saved copy: serving the stand-in page.");
+    if (!isDatabaseUnavailableError(error)) throw error;
+    console.error("Database unavailable and no saved copy: serving the stand-in page.", error);
     return { ...withDates(STAND_IN_CONTENT), isStandIn: true };
   }
 });

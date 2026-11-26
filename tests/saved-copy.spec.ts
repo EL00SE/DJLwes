@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readdirSync, readFileSync, statSync } from "fs";
 import { join } from "path";
-import { isDatabaseQuotaError } from "../src/lib/database-quota";
+import { isDatabaseUnavailableError } from "../src/lib/database-unavailable";
 import { formatEventDate, formatEventTime } from "../src/lib/format";
 import { STAND_IN_CONTENT } from "../src/lib/stand-in-content";
 
@@ -17,26 +17,29 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
-test.describe("database limit stand-in", () => {
+test.describe("database unavailable stand-in", () => {
   test("recognizes the provider's limit refusals, however they're worded", () => {
     for (const message of [
       "Invalid `prisma.event.findFirst()` invocation:\n\nError querying the database: ERROR: Your account or project has exceeded the quota. Upgrade your plan to increase limits.",
       "Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.",
       "Your project has exceeded the data transfer quota.",
+      // How the same refusal looked in the live server's logs.
+      "Invalid `prisma.event.findFirst()` invocation:\n\nCan't reach database server at `db.example.neon.tech:5432`",
     ]) {
-      expect(isDatabaseQuotaError(new Error(message))).toBe(true);
+      expect(isDatabaseUnavailableError(new Error(message))).toBe(true);
     }
   });
 
   test("leaves every other failure alone", () => {
     for (const error of [
-      new Error("Can't reach database server at `db.example.com:5432`"),
+      new Error("Authentication failed against database server, the provided database credentials are not valid."),
       new Error("The column `Event.soldOut` does not exist in the current database."),
       new Error("Timed out fetching a new connection from the connection pool"),
       "exceeded the quota",
+      "Can't reach database server",
       null,
     ]) {
-      expect(isDatabaseQuotaError(error)).toBe(false);
+      expect(isDatabaseUnavailableError(error)).toBe(false);
     }
   });
 

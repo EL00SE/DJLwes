@@ -1,7 +1,7 @@
 import type { StoredContent } from "@/lib/public-content";
 
-/** The homepage as it normally looked, shown only while the database says
- * its plan limit is reached AND there's no saved copy to serve (see
+/** The homepage as it normally looked, shown only while the database is
+ * unavailable (plan limit reached) AND there's no saved copy to serve (see
  * public-content.ts). It's a snapshot taken on 2026-10-27, so it does not
  * follow later changes made in the admin — update it here if this page ever
  * needs to show something newer. Past events aren't included: that page
