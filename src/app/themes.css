@@ -56,6 +56,11 @@
   --color-glow-2: #1f9e5f;
 }
 
+/* No dot grid behind the hero in the Christmas look. */
+:root[data-theme="christmas"] .dot-grid {
+  display: none;
+}
+
 /* GOLD — New Year's Eve: warm black with champagne gold. */
 :root[data-theme="gold"] {
   --color-bg: #0a0805;
