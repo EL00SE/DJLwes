@@ -67,7 +67,7 @@ test.describe("themes", () => {
     const bar = css.match(/\.site-header \{[^}]*linear-gradient\(to bottom, (#[0-9a-f]{6})/)![1];
     expect(THEMES.christmas.topBar).toBe(bar);
     // Menu and logo text stay readable on the red.
-    for (const red of ["#22090c", "#2c0f12", "#3d1416", "#3d1518"]) {
+    for (const red of ["#120405", "#1c0709", "#1c080a", "#290d10"]) {
       expect(contrast(THEMES.christmas.ink, red)).toBeGreaterThanOrEqual(4.5);
       expect(contrast("#e6cfc9", red)).toBeGreaterThanOrEqual(4.5);
     }

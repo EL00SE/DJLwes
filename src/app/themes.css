@@ -56,23 +56,19 @@
   --color-glow-2: #1f9e5f;
 }
 
-/* Christmas: the top bar and its phone menu are red and fade down into the
-   page. Re-pointing the variables inside them recolors everything they hold. */
+/* Christmas: the top bar and its phone menu are a deep red. Re-pointing the
+   variables inside them recolors everything they hold. */
 :root[data-theme="christmas"] :is(.site-header, .site-menu) {
-  --color-bg-raised: #2c0f12;
-  --color-bg-raised-2: #3d1518;
+  --color-bg-raised: #1c080a;
+  --color-bg-raised-2: #290d10;
   --color-ink-muted: #e6cfc9;
-  --color-line: #5c2428;
+  --color-line: #55222a;
   --color-line-strong: #8a3a3f;
 }
-/* The bar ends in exactly the color the wash below it starts with, and has
-   no border, so there's no edge between them. */
+/* The bar is clearly darker than the red wash below it, with a line between,
+   so it reads as separate from the page. */
 :root[data-theme="christmas"] .site-header {
-  border-bottom-color: transparent;
-  background-image: linear-gradient(to bottom, #22090c, #3d1416);
-  /* Cover the invisible border too, or the gradient's dark start repeats
-     into it as a thin line. */
-  background-origin: border-box;
+  background-image: linear-gradient(to bottom, #120405, #1c0709);
 }
 /* The hero's glow swells in from below the bar instead of starting at full
    strength against it. */

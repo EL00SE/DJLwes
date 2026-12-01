@@ -4,7 +4,7 @@
  * `topBar` colors the phone browser's own bar, to match the site's. */
 export const THEMES = {
   default: { background: "#08060d", topBar: "#08060d", ink: "#f5f1fb", inkMuted: "#ab9fc7", accent: "#aa39f5", onAccent: "#ffffff" },
-  christmas: { background: "#07100b", topBar: "#22090c", ink: "#fbf6ec", inkMuted: "#bfcbbd", accent: "#15833f", onAccent: "#ffffff" },
+  christmas: { background: "#07100b", topBar: "#120405", ink: "#fbf6ec", inkMuted: "#bfcbbd", accent: "#15833f", onAccent: "#ffffff" },
   gold: { background: "#0a0805", topBar: "#0a0805", ink: "#fcf6e9", inkMuted: "#c6b699", accent: "#e5b04a", onAccent: "#1a1204" },
   frost: { background: "#050a15", topBar: "#050a15", ink: "#f0f7ff", inkMuted: "#a9bdd8", accent: "#1c6dd0", onAccent: "#ffffff" },
 } as const;
