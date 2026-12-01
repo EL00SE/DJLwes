@@ -56,8 +56,9 @@
   --color-glow-2: #1f9e5f;
 }
 
-/* No dot grid behind the hero in the Christmas look. */
-:root[data-theme="christmas"] .dot-grid {
+/* No dot grid behind the hero in the Christmas and Frost looks. */
+:root[data-theme="christmas"] .dot-grid,
+:root[data-theme="frost"] .dot-grid {
   display: none;
 }
 

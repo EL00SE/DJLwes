@@ -12,6 +12,6 @@ export type ThemeName = keyof typeof THEMES;
 
 /** The colorway the whole site wears. Set to "default" to go back to the
  * original violet look. */
-export const ACTIVE_THEME: ThemeName = "christmas";
+export const ACTIVE_THEME: ThemeName = "frost";
 
 export const activeTheme = THEMES[ACTIVE_THEME];
