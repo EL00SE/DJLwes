@@ -48,6 +48,8 @@ test.describe("themes", () => {
       }
       const mirrored = THEMES[name];
       expect(mirrored).toEqual({
+        // The phone browser's bar matches the page, or a theme's own top bar.
+        topBar: expect.stringMatching(/^#[0-9a-f]{6}$/),
         background: colors.bg, ink: colors.ink, inkMuted: colors["ink-muted"],
         accent: colors.accent, onAccent: colors["on-accent"],
       });
@@ -60,6 +62,16 @@ test.describe("themes", () => {
       }
     });
   }
+
+  test("the phone browser's bar matches the Christmas top bar", () => {
+    const bar = css.match(/\.site-header \{[^}]*linear-gradient\(to bottom, (#[0-9a-f]{6})/)![1];
+    expect(THEMES.christmas.topBar).toBe(bar);
+    // Menu and logo text stay readable on the red.
+    for (const red of ["#22090c", "#2c0f12", "#3d1416", "#3d1518"]) {
+      expect(contrast(THEMES.christmas.ink, red)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast("#e6cfc9", red)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 
   // A color written straight into a component ignores the chosen theme.
   test("no component hard-codes the violet colors", () => {

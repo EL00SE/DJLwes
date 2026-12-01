@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 // showing the browser's default white/gray. Zoom is left fully enabled —
 // capping it is an accessibility anti-pattern some sites still use.
 export const viewport: Viewport = {
-  themeColor: activeTheme.background,
+  themeColor: activeTheme.topBar,
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

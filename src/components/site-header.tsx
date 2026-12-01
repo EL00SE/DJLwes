@@ -85,7 +85,7 @@ export function SiteHeader({ isAdmin }: { isAdmin: boolean }) {
     // the page instead of floating — the buy panel's "center of viewport"
     // scroll (see EventExperience) would otherwise be centering against a
     // viewport height that a persistent header is quietly eating into.
-    <header className="top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md lg:sticky">
+    <header className="site-header top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md lg:sticky">
       <div
         ref={topBarRef}
         className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8"
@@ -201,7 +201,7 @@ export function SiteHeader({ isAdmin }: { isAdmin: boolean }) {
             >
               <nav
                 ref={navRef}
-                className="card-edge relative flex flex-col gap-1 border-t border-line px-5 py-3 font-mono text-sm uppercase tracking-[0.15em]"
+                className="site-menu card-edge relative flex flex-col gap-1 border-t border-line px-5 py-3 font-mono text-sm uppercase tracking-[0.15em]"
               >
                 {NAV_LINKS.map((link) => (
                   <Link
