@@ -10,7 +10,7 @@ import { InstagramVideoTile } from "@/components/instagram-video-tile";
 // first or after the last item, so those two ends had no room to peek
 // symmetrically. See instagram-posts.tsx's matching comment.
 const TILE_CLASSNAME =
-  "relative mx-1.5 aspect-square w-[72vw] max-w-[320px] shrink-0 snap-center overflow-hidden rounded-2xl border border-line-strong bg-bg-raised shadow-[0_0_40px_-16px_rgba(177,59,255,0.5)] sm:mx-0 sm:w-auto sm:max-w-none sm:shrink";
+  "relative mx-1.5 aspect-square w-[72vw] max-w-[320px] shrink-0 snap-center overflow-hidden rounded-2xl border border-line-strong bg-bg-raised shadow-[0_0_40px_-16px_color-mix(in_srgb,var(--color-glow)_50%,transparent)] sm:mx-0 sm:w-auto sm:max-w-none sm:shrink";
 
 /** A grid of the account's recent posts. Nothing here links out to
  * Instagram — the only way off this section is the "Follow on Instagram"

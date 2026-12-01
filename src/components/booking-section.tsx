@@ -48,7 +48,7 @@ export function BookingSection() {
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              className="flex min-h-11 items-center rounded-full bg-accent px-6 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-90 active:opacity-80"
+              className="flex min-h-11 items-center rounded-full bg-accent px-6 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-on-accent transition-opacity hover:opacity-90 active:opacity-80"
             >
               {link.label}
               <span className="sr-only"> (opens in a new tab)</span>

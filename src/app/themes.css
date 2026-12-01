@@ -1,0 +1,95 @@
+/* ---------------------------------------------------------------------- *
+ * Every colorway the site can wear. Which one is live is set by
+ * ACTIVE_THEME in src/lib/theme.ts. Themes change colors only: layout,
+ * fonts and the film-grain overlay are identical in all of them.
+ * ---------------------------------------------------------------------- */
+
+/* DEFAULT — the original violet "underground deep house" colorway, saved so
+ * it can be returned to. Don't edit these to make a seasonal look; add or
+ * change a block further down instead. */
+@theme static {
+  --color-bg: #08060d;
+  --color-bg-raised: #120b1c;
+  --color-bg-raised-2: #1a1226;
+  --color-ink: #f5f1fb;
+  --color-ink-muted: #ab9fc7;
+  /* Lightened just enough to clear WCAG AA's 4.5:1 for normal text — the
+     original #6d6088 only hit ~3.4:1 against --color-bg, which failed for
+     the dates/captions/disclaimers this token is used on everywhere. */
+  --color-ink-faint: #7f7396;
+  --color-line: #2a2038;
+  --color-line-strong: #453260;
+  /* Darkened ~4% from the original #b13bff — visually indistinguishable,
+     but white button text on this fill now clears 4.5:1 (was 4.25:1). */
+  --color-accent: #aa39f5;
+  /* Text sitting on an accent fill (buttons). */
+  --color-on-accent: #ffffff;
+  --color-accent-bright: #d287ff;
+  --color-accent-dim: #5c2688;
+  /* Soft colored shadow around photos and cards. */
+  --color-glow: #b13bff;
+  /* The hero's two background glows; the first also lights the title. */
+  --color-glow-1: #aa39f5;
+  --color-glow-2: #ff3fb0;
+  /* Status colors (errors, success) — the same in every theme. */
+  --color-magenta: #ff3fb0;
+  --color-mint: #4dffc3;
+}
+
+/* CHRISTMAS — green buttons, gold labels, red and green glows on a deep
+   pine background. */
+:root[data-theme="christmas"] {
+  --color-bg: #07100b;
+  --color-bg-raised: #0d1a12;
+  --color-bg-raised-2: #132518;
+  --color-ink: #fbf6ec;
+  --color-ink-muted: #bfcbbd;
+  --color-ink-faint: #8a9c8d;
+  --color-line: #1e3326;
+  --color-line-strong: #3a5a42;
+  --color-accent: #15833f;
+  --color-on-accent: #ffffff;
+  --color-accent-bright: #f1c76a;
+  --color-accent-dim: #8c6a24;
+  --color-glow: #e2404a;
+  --color-glow-1: #c9252f;
+  --color-glow-2: #1f9e5f;
+}
+
+/* GOLD — New Year's Eve: warm black with champagne gold. */
+:root[data-theme="gold"] {
+  --color-bg: #0a0805;
+  --color-bg-raised: #15110a;
+  --color-bg-raised-2: #1e180e;
+  --color-ink: #fcf6e9;
+  --color-ink-muted: #c6b699;
+  --color-ink-faint: #96876a;
+  --color-line: #2f2717;
+  --color-line-strong: #57461f;
+  --color-accent: #e5b04a;
+  --color-on-accent: #1a1204;
+  --color-accent-bright: #ffd77d;
+  --color-accent-dim: #7d5f1e;
+  --color-glow: #e5b04a;
+  --color-glow-1: #e5b04a;
+  --color-glow-2: #fff0c2;
+}
+
+/* FROST — winter night: midnight blue with ice and silver. */
+:root[data-theme="frost"] {
+  --color-bg: #050a15;
+  --color-bg-raised: #0b1526;
+  --color-bg-raised-2: #102038;
+  --color-ink: #f0f7ff;
+  --color-ink-muted: #a9bdd8;
+  --color-ink-faint: #7e92b1;
+  --color-line: #1a2d4a;
+  --color-line-strong: #31507c;
+  --color-accent: #1c6dd0;
+  --color-on-accent: #ffffff;
+  --color-accent-bright: #93d5ff;
+  --color-accent-dim: #24558c;
+  --color-glow: #4aa6ff;
+  --color-glow-1: #1c6dd0;
+  --color-glow-2: #8ff3ff;
+}

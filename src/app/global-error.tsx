@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { activeTheme } from "@/lib/theme";
 
 // Only fires if the root layout itself throws (very rare — the layout is
 // just header/footer chrome) — a normal error.tsx can't catch that,
@@ -31,20 +32,20 @@ export default function GlobalError({
           gap: "1rem",
           padding: "2rem",
           textAlign: "center",
-          background: "#08060d",
-          color: "#f5f1fb",
+          background: activeTheme.background,
+          color: activeTheme.ink,
           fontFamily: "system-ui, sans-serif",
         }}
       >
         <h1 style={{ fontSize: "1.5rem" }}>Something went wrong</h1>
-        <p style={{ color: "#ab9fc7" }}>That&apos;s on us, not you — give it another try.</p>
+        <p style={{ color: activeTheme.inkMuted }}>That&apos;s on us, not you — give it another try.</p>
         <button
           type="button"
           onClick={reset}
           style={{
             borderRadius: "9999px",
-            background: "#b13bff",
-            color: "#fff",
+            background: activeTheme.accent,
+            color: activeTheme.onAccent,
             padding: "0.625rem 1.5rem",
             border: "none",
             cursor: "pointer",

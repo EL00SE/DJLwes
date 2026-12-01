@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { siteConfig } from "@/lib/site-config";
 import { buildSocialMetadata } from "@/lib/metadata";
 import { isAdminRequest } from "@/lib/admin-auth";
+import { ACTIVE_THEME, activeTheme } from "@/lib/theme";
 import "./globals.css";
 
 const displayFont = Bebas_Neue({
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
 // showing the browser's default white/gray. Zoom is left fully enabled —
 // capping it is an accessibility anti-pattern some sites still use.
 export const viewport: Viewport = {
-  themeColor: "#08060d",
+  themeColor: activeTheme.background,
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme={ACTIVE_THEME}
       className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-bg text-ink antialiased">
@@ -62,7 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             through every nav link first. */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-50 focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-50 focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-on-accent"
         >
           Skip to content
         </a>

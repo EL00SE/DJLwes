@@ -78,7 +78,7 @@ function ItemEditForm({
         <button
           type="submit"
           disabled={isSaving}
-          className="flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-wide text-white transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-50"
+          className="flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-wide text-on-accent transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-50"
         >
           {isSaving && <Spinner size={10} />}
           Save

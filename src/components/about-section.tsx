@@ -22,7 +22,7 @@ export function AboutSection({ bio, photos }: { bio: string; photos: string[] })
           // it top and bottom. Square is also just the safer default for
           // "one photo, could be anything" — a portrait crop is a much
           // more specific bet on what gets uploaded here.
-          <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-3xl border border-line-strong shadow-[0_0_60px_-20px_rgba(177,59,255,0.5)]">
+          <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-3xl border border-line-strong shadow-[0_0_60px_-20px_color-mix(in_srgb,var(--color-glow)_50%,transparent)]">
             <Image
               src={photos[0]}
               alt={siteConfig.djName}
@@ -37,7 +37,7 @@ export function AboutSection({ bio, photos }: { bio: string; photos: string[] })
               {photos.slice(0, 4).map((photo, i) => (
                 <div
                   key={photo}
-                  className="relative aspect-square overflow-hidden rounded-2xl border border-line-strong shadow-[0_0_40px_-16px_rgba(177,59,255,0.5)]"
+                  className="relative aspect-square overflow-hidden rounded-2xl border border-line-strong shadow-[0_0_40px_-16px_color-mix(in_srgb,var(--color-glow)_50%,transparent)]"
                 >
                   <Image
                     src={photo}

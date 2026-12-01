@@ -96,7 +96,7 @@ export function BuyPanel({
   return (
     <div
       ref={panelRef}
-      className="card-edge sticky top-24 rounded-3xl border border-line p-6 shadow-[0_0_60px_-25px_rgba(177,59,255,0.6)] sm:p-8"
+      className="card-edge sticky top-24 rounded-3xl border border-line p-6 shadow-[0_0_60px_-25px_color-mix(in_srgb,var(--color-glow)_60%,transparent)] sm:p-8"
     >
       <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent-bright">
         Get tickets
@@ -219,7 +219,7 @@ export function BuyPanel({
                     aria-pressed={contactMethod === option.value}
                     className={`rounded-lg py-2 font-mono text-xs uppercase tracking-[0.1em] transition-colors ${
                       contactMethod === option.value
-                        ? "bg-accent text-white"
+                        ? "bg-accent text-on-accent"
                         : "text-ink-muted hover:text-ink"
                     }`}
                   >
@@ -290,7 +290,7 @@ export function BuyPanel({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="rounded-full bg-accent px-6 py-3 font-mono text-sm uppercase tracking-[0.2em] text-white shadow-[0_0_30px_-6px_var(--color-accent)] transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-50"
+            className="rounded-full bg-accent px-6 py-3 font-mono text-sm uppercase tracking-[0.2em] text-on-accent shadow-[0_0_30px_-6px_var(--color-accent)] transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-50"
           >
             {isSubmitting ? "Redirecting to payment…" : "Continue to Payment"}
           </button>

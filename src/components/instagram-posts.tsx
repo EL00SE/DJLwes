@@ -43,7 +43,7 @@ export function InstagramPosts({ posts }: { posts: string[] }) {
       posts
         .map(
           (url) =>
-            `<div class="mx-2 w-[85vw] max-w-[380px] shrink-0 snap-center overflow-hidden rounded-2xl border border-line-strong bg-bg-raised shadow-[0_0_40px_-16px_rgba(177,59,255,0.5)] sm:mx-0 sm:w-full sm:max-w-none sm:shrink"><blockquote class="instagram-media" data-instgrm-permalink="${url}" data-instgrm-version="14" style="max-width:540px;min-width:280px;width:100%;margin:0"><a href="${url}" target="_blank" rel="noreferrer">View this post on Instagram</a></blockquote></div>`
+            `<div class="mx-2 w-[85vw] max-w-[380px] shrink-0 snap-center overflow-hidden rounded-2xl border border-line-strong bg-bg-raised shadow-[0_0_40px_-16px_color-mix(in_srgb,var(--color-glow)_50%,transparent)] sm:mx-0 sm:w-full sm:max-w-none sm:shrink"><blockquote class="instagram-media" data-instgrm-permalink="${url}" data-instgrm-version="14" style="max-width:540px;min-width:280px;width:100%;margin:0"><a href="${url}" target="_blank" rel="noreferrer">View this post on Instagram</a></blockquote></div>`
         )
         .join(""),
     [posts]

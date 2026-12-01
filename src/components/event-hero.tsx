@@ -7,7 +7,7 @@ import { StickyBuyButton } from "@/components/sticky-buy-button";
 
 // Same look for both directions buttons so neither app is favored.
 const MAP_BUTTON_CLASSNAME =
-  "inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 py-2 font-mono text-[11px] uppercase tracking-[0.15em] text-accent-bright transition-colors hover:bg-accent hover:text-white active:bg-accent active:text-white";
+  "inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 py-2 font-mono text-[11px] uppercase tracking-[0.15em] text-accent-bright transition-colors hover:bg-accent hover:text-on-accent active:bg-accent active:text-on-accent";
 
 export function EventHero({
   title,
@@ -63,7 +63,7 @@ export function EventHero({
           </h1>
         </div>
 
-        <div className="relative order-2 aspect-[4/5] w-full overflow-hidden rounded-3xl border border-line-strong shadow-[0_0_60px_-15px_rgba(177,59,255,0.45)] sm:aspect-[5/4] lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:aspect-[4/5]">
+        <div className="relative order-2 aspect-[4/5] w-full overflow-hidden rounded-3xl border border-line-strong shadow-[0_0_60px_-15px_color-mix(in_srgb,var(--color-glow)_45%,transparent)] sm:aspect-[5/4] lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:aspect-[4/5]">
           <Image
             src={coverImage}
             alt={title}
