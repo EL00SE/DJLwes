@@ -59,16 +59,16 @@
 /* Christmas: the top bar and its phone menu are a deep red. Re-pointing the
    variables inside them recolors everything they hold. */
 :root[data-theme="christmas"] :is(.site-header, .site-menu) {
-  --color-bg-raised: #1c080a;
-  --color-bg-raised-2: #290d10;
+  --color-bg-raised: #260c0f;
+  --color-bg-raised-2: #341115;
   --color-ink-muted: #e6cfc9;
-  --color-line: #55222a;
+  --color-line: #44191e;
   --color-line-strong: #8a3a3f;
 }
-/* The bar is clearly darker than the red wash below it, with a line between,
-   so it reads as separate from the page. */
+/* The bar is a shade darker than the red wash below it, with a faint line
+   between: separate from the page without a hard edge. */
 :root[data-theme="christmas"] .site-header {
-  background-image: linear-gradient(to bottom, #120405, #1c0709);
+  background-image: linear-gradient(to bottom, #1e080a, #2c0e11);
 }
 /* The hero's glow swells in from below the bar instead of starting at full
    strength against it. */
